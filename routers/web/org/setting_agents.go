@@ -193,10 +193,10 @@ type usageView struct {
 	Runs                     int
 }
 
-var agentModeNames = map[string]string{"work": "Implementer", "review": "Reviewer", "triage": "Triage", "grill": "Planner"}
+var agentModeNames = map[string]string{"work": "Implementer", "review": "Reviewer", "triage": "Triage", "grill": "Planner", "aux": "Ohne Ticket"}
 
 // agentModes is the order the page lists the roles in
-var agentModes = []string{"triage", "grill", "work", "review"}
+var agentModes = []string{"triage", "grill", "work", "review", "aux"}
 
 func readableTokens(n int64) string {
 	switch {
