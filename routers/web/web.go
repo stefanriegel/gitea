@@ -1063,6 +1063,7 @@ func registerWebRoutes(m *web.Router, webAuth *AuthMiddleware) {
 
 				m.Get("/audit_logs", org_setting.ViewAuditLogs)
 				m.Get("/agents", org.AgentAccounts)
+				m.Get("/agents/status", org.AgentAccountsStatus)
 				m.Post("/agents", org.AgentAccountCreate)
 				m.Post("/agents/{account}/{action}", org.AgentAccountPost)
 
