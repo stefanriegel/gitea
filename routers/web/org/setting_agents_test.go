@@ -56,3 +56,18 @@ func TestAgentLogin(t *testing.T) {
 		assert.False(t, agentLoginRe.MatchString(bad), bad)
 	}
 }
+
+// aux = runs without a ticket (nightly jobs borrow an account): a role the page does not list would be lost on save
+func TestAgentModesOfferAux(t *testing.T) {
+	a := agentAccount{ID: "claude-a", Enabled: true, LoggedIn: true, Roles: []string{"aux", "review"}}
+	v := viewAccount(a, 1000)
+	assert.Equal(t, "Reviewer, Ohne Ticket", v.RoleText)
+	assert.True(t, v.HasRole["aux"])
+	a.Roles = []string{"work"}
+	assert.False(t, viewAccount(a, 1000).HasRole["aux"])
+	a.Roles = nil // none ticked = all
+	assert.True(t, viewAccount(a, 1000).HasRole["aux"])
+	for _, m := range agentModes {
+		assert.NotEmpty(t, agentModeNames[m], m)
+	}
+}
