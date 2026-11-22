@@ -42,6 +42,10 @@ func agentScheduler() (string, string) {
 var agentClient = &http.Client{Timeout: 40 * time.Second}
 
 func callAgentScheduler(method, path string, body, out any) error {
+	return callAgentSchedulerWith(agentClient, method, path, body, out)
+}
+
+func callAgentSchedulerWith(client *http.Client, method, path string, body, out any) error {
 	base, token := agentScheduler()
 	var reader io.Reader
 	if body != nil {
@@ -57,7 +61,7 @@ func callAgentScheduler(method, path string, body, out any) error {
 	}
 	req.Header.Set("Authorization", "Bearer "+token)
 	req.Header.Set("Content-Type", "application/json")
-	resp, err := agentClient.Do(req)
+	resp, err := client.Do(req)
 	if err != nil {
 		return err
 	}
